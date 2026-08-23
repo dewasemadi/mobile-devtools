@@ -5,6 +5,20 @@ All notable changes to the `mobile-devtools` package will be documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.3] - 2026-08-23
+
+### ⚡ Props Documentation Cleanup & Shake Gesture API Refactoring
+
+#### Changed & Refactored
+
+- **Refactored `shakeToToggle` Gesture API**:
+  - Removed standalone `shakeThreshold` configuration in favor of unified object options: `shakeToToggle={{ enabled: boolean, threshold: number }}` (or boolean `shakeToToggle={true}`).
+  - Exported `ShakeToToggleConfig` interface for consumer TypeScript applications.
+- **Props & JSDoc Documentation Refinement**:
+  - Cleaned up, formatted, and added comprehensive JSDoc annotations with `@default` and `@example` descriptions across component props and TypeScript interfaces (`DevToolsOptions`, `DevToolsTheme`, `InterceptorConfig`, `PrivacyConfig`).
+
+---
+
 ## [1.6.2] - 2026-08-22
 
 ### ⚡ Package Best Practices, Tree-Shaking & Storage Editing UX Fixes

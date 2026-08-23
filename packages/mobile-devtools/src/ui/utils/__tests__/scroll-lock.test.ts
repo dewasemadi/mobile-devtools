@@ -140,4 +140,3 @@ describe('scroll-lock', () => {
     expect(stopPropagationSpy).toHaveBeenCalled();
   });
 });
-

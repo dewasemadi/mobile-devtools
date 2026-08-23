@@ -108,6 +108,4 @@ describe('bug-exporter', () => {
     createObjectURLSpy.mockRestore();
     revokeObjectURLSpy.mockRestore();
   });
-
 });
-

@@ -45,7 +45,11 @@ describe('ConsoleInterceptor', () => {
     expect(firstArgs).toContain('[Function: anonFn]');
     expect(firstArgs).toContain('Symbol(mySym)');
     expect(firstArgs.some((a) => typeof a === 'object' && a?.name === 'Error')).toBe(true);
-    expect(firstArgs.some((a) => typeof a === 'string' && a.includes('<div id="box" class="container active">'))).toBe(true);
+    expect(
+      firstArgs.some(
+        (a) => typeof a === 'string' && a.includes('<div id="box" class="container active">')
+      )
+    ).toBe(true);
     expect(logs[0].stack).toBeDefined();
   });
 
@@ -55,7 +59,6 @@ describe('ConsoleInterceptor', () => {
     interceptor.restore(); // Test idempotency branch
     expect(() => interceptor.restore()).not.toThrow();
   });
-
 });
 
 describe('NetworkInterceptor', () => {

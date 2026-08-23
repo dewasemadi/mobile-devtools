@@ -148,4 +148,3 @@ describe('NetworkTabView Sorting', () => {
     expect(text).toContain('e_failed');
   });
 });
-

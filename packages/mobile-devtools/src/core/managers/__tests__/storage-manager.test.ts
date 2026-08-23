@@ -14,7 +14,6 @@ describe('StorageManager', () => {
     sessionStorage.clear();
   });
 
-
   it('should manipulate localStorage entries and filter internal keys', () => {
     StorageManager.setStorageItem('localStorage', 'theme', 'dark');
     StorageManager.setStorageItem('localStorage', '__mobile_devtools_key', 'hidden');
@@ -329,4 +328,3 @@ describe('StorageManager', () => {
     }
   });
 });
-

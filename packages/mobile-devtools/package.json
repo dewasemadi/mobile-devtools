@@ -1,6 +1,6 @@
 {
   "name": "mobile-devtools",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "Next-Gen Framework-Agnostic In-App Mobile Debugger & Inspector Overlay for Web Applications",
   "author": "I Dewa Putu Semadi",
   "license": "MIT",
@@ -73,11 +73,11 @@
     "vconsole"
   ],
   "scripts": {
-    "prebuild": "cp ../../README.md ./README.md",
+    "prebuild": "shx cp ../../README.md ./README.md",
     "prepublishOnly": "pnpm build",
     "check-types": "tsc --noEmit",
     "build": "vite build",
-    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "clean": "shx rm -rf dist tsconfig.tsbuildinfo",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
   },

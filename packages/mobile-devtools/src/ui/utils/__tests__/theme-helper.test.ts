@@ -94,4 +94,3 @@ describe('theme-helper', () => {
     expect(el.style.getPropertyValue('--dev-bg')).toBe('');
   });
 });
-

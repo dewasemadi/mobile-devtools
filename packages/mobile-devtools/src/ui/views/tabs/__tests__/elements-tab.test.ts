@@ -90,7 +90,9 @@ describe('ElementsTabView', () => {
 
   it('should render breadcrumbs and allow ancestor selection', () => {
     const el = tabView.render();
-    const breadcrumbItems = Array.from(el.querySelectorAll('.devtools-breadcrumb-item')) as HTMLButtonElement[];
+    const breadcrumbItems = Array.from(
+      el.querySelectorAll('.devtools-breadcrumb-item')
+    ) as HTMLButtonElement[];
 
     if (breadcrumbItems.length > 0) {
       breadcrumbItems[0].click();
@@ -100,7 +102,9 @@ describe('ElementsTabView', () => {
 
   it('should render Styles view with box model and grouped computed styles', () => {
     const el = tabView.render();
-    const stylesBtn = Array.from(el.querySelectorAll('button')).find((b) => b.textContent === 'Styles');
+    const stylesBtn = Array.from(el.querySelectorAll('button')).find(
+      (b) => b.textContent === 'Styles'
+    );
     stylesBtn?.click();
 
     expect(el.querySelector('.devtools-box-model')).not.toBeNull();
@@ -118,7 +122,9 @@ describe('ElementsTabView', () => {
     const promptSpy = vi.spyOn(window, 'prompt');
     const el = tabView.render();
 
-    const attrsBtn = Array.from(el.querySelectorAll('button')).find((b) => b.textContent === 'Attrs');
+    const attrsBtn = Array.from(el.querySelectorAll('button')).find(
+      (b) => b.textContent === 'Attrs'
+    );
     attrsBtn?.click();
 
     // Test text area for editing textContent
@@ -136,14 +142,18 @@ describe('ElementsTabView', () => {
     }
 
     // Test editing attribute input
-    const attrInputs = Array.from(el.querySelectorAll('.devtools-attr-input')) as HTMLInputElement[];
+    const attrInputs = Array.from(
+      el.querySelectorAll('.devtools-attr-input')
+    ) as HTMLInputElement[];
     if (attrInputs.length > 0) {
       attrInputs[0].value = 'modified-val';
       attrInputs[0].dispatchEvent(new Event('change'));
     }
 
     // Test delete attribute button
-    const deleteBtns = Array.from(el.querySelectorAll('.devtools-attr-row button')) as HTMLButtonElement[];
+    const deleteBtns = Array.from(
+      el.querySelectorAll('.devtools-attr-row button')
+    ) as HTMLButtonElement[];
     if (deleteBtns.length > 0) {
       deleteBtns[0].click();
     }
@@ -151,4 +161,3 @@ describe('ElementsTabView', () => {
     promptSpy.mockRestore();
   });
 });
-

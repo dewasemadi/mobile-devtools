@@ -165,7 +165,6 @@ export class DevToolsStore {
     });
   }
 
-
   // --- Theme Mode ---
   public getThemeMode(): ThemeMode {
     return this.themeMode;

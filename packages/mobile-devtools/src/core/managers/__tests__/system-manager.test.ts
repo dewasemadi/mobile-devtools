@@ -77,4 +77,3 @@ describe('SystemManager', () => {
     delete (navigator as any).connection;
   });
 });
-

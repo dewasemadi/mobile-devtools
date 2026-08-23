@@ -2,12 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Smartphone, ShieldCheck, ExternalLink } from 'lucide-react';
 import { GithubIcon } from '@/shared/ui/icons/github-icon';
+import { NpmIcon } from '@/shared/ui/icons/npm-icon';
 import { URLS } from '@/shared/constants';
 import { VERSION } from 'mobile-devtools';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-dev-border text-dev-text-muted mt-20 w-full border-t bg-transparent font-sans transition-colors">
+    <footer className="border-dev-border text-dev-text-muted mt-20 w-full border-t bg-transparent font-sans">
       <div className="mx-auto max-w-6xl px-4 py-12">
         <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Col 1 & 2: Brand & Tagline */}
@@ -35,34 +36,45 @@ export const Footer: React.FC = () => {
             <h3 className="text-dev-text-bright mb-3 text-xs font-bold tracking-wider uppercase">
               Navigation
             </h3>
-            <ul className="space-y-2 text-xs sm:text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
                 <a
                   href="#demo"
-                  className="hover:text-dev-text-bright font-medium transition-colors"
+                  className="group text-dev-text-muted inline-flex items-center font-medium duration-150"
                 >
-                  Interactive Demo
+                  <span className="group-hover:text-dev-text-bright duration-150">
+                    Interactive Demo
+                  </span>
                 </a>
               </li>
               <li>
                 <a
                   href="#quickstart"
-                  className="hover:text-dev-text-bright font-medium transition-colors"
+                  className="group text-dev-text-muted inline-flex items-center font-medium duration-150"
                 >
-                  Quickstart Guide
+                  <span className="group-hover:text-dev-text-bright duration-150">
+                    Quickstart Guide
+                  </span>
                 </a>
               </li>
               <li>
-                <a href="#api" className="hover:text-dev-text-bright font-medium transition-colors">
-                  API Reference
+                <a
+                  href="#api"
+                  className="group text-dev-text-muted inline-flex items-center font-medium duration-150"
+                >
+                  <span className="group-hover:text-dev-text-bright duration-150">
+                    API Reference
+                  </span>
                 </a>
               </li>
               <li>
                 <a
                   href="#features"
-                  className="hover:text-dev-text-bright font-medium transition-colors"
+                  className="group text-dev-text-muted inline-flex items-center font-medium duration-150"
                 >
-                  Key Features
+                  <span className="group-hover:text-dev-text-bright duration-150">
+                    Key Features
+                  </span>
                 </a>
               </li>
             </ul>
@@ -73,17 +85,19 @@ export const Footer: React.FC = () => {
             <h3 className="text-dev-text-bright mb-3 text-xs font-bold tracking-wider uppercase">
               Resources
             </h3>
-            <ul className="space-y-2 text-xs sm:text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
                 <a
                   href={URLS.GITHUB}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-dev-text-bright inline-flex items-center gap-1.5 font-medium transition-colors"
+                  className="group text-dev-text-muted inline-flex items-center gap-1.5 font-medium duration-150"
                 >
-                  <GithubIcon className="size-3.5 shrink-0 fill-current" />
-                  <span>GitHub Repository</span>
-                  <ExternalLink className="text-dev-text-subtle size-3 shrink-0" />
+                  <GithubIcon className="text-dev-text-muted group-hover:text-dev-text-bright size-3.5 shrink-0 fill-current duration-150" />
+                  <span className="group-hover:text-dev-text-bright duration-150">
+                    GitHub Repository
+                  </span>
+                  <ExternalLink className="text-dev-text-muted group-hover:text-dev-text-bright size-3 shrink-0 duration-150" />
                 </a>
               </li>
               <li>
@@ -91,19 +105,22 @@ export const Footer: React.FC = () => {
                   href={URLS.NPM}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-dev-text-bright inline-flex items-center gap-1.5 font-medium transition-colors"
+                  className="group text-dev-text-muted inline-flex items-center gap-1.5 font-medium duration-150"
                 >
-                  <span>NPM Package</span>
-                  <ExternalLink className="text-dev-text-subtle size-3 shrink-0" />
+                  <NpmIcon className="size-3.5 shrink-0 text-[#CB3837] opacity-80 transition-opacity duration-150 group-hover:opacity-100 dark:text-[#FB3E44]" />
+                  <span className="group-hover:text-dev-text-bright duration-150">NPM Package</span>
+                  <ExternalLink className="text-dev-text-muted group-hover:text-dev-text-bright size-3 shrink-0 duration-150" />
                 </a>
               </li>
               <li>
                 <Link
                   to="/privacy"
-                  className="hover:text-dev-text-bright inline-flex items-center gap-1.5 font-medium transition-colors"
+                  className="group text-dev-text-muted inline-flex items-center gap-1.5 font-medium duration-150"
                 >
-                  <ShieldCheck className="size-4 shrink-0 text-emerald-500 dark:text-emerald-400" />
-                  <span>Privacy Policy</span>
+                  <ShieldCheck className="size-4 shrink-0 text-emerald-500 opacity-80 transition-opacity duration-150 group-hover:opacity-100 dark:text-emerald-400" />
+                  <span className="group-hover:text-dev-text-bright duration-150">
+                    Privacy Policy
+                  </span>
                 </Link>
               </li>
             </ul>

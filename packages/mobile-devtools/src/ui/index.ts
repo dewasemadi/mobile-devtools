@@ -103,9 +103,23 @@ export class MobileDevToolsEngine {
       this.sseInterceptor.init();
     }
 
-    if (config.shakeToToggle) {
+    let isShakeEnabled = true;
+    let threshold = 12;
+
+    if (typeof config.shakeToToggle === 'object' && config.shakeToToggle !== null) {
+      if (config.shakeToToggle.enabled !== undefined) {
+        isShakeEnabled = config.shakeToToggle.enabled;
+      }
+      if (config.shakeToToggle.threshold !== undefined) {
+        threshold = config.shakeToToggle.threshold;
+      }
+    } else if (typeof config.shakeToToggle === 'boolean') {
+      isShakeEnabled = config.shakeToToggle;
+    }
+
+    if (isShakeEnabled) {
       this.shakeDetector = new ShakeDetector({
-        threshold: config.shakeThreshold ?? 12,
+        threshold,
         onShake: () => {
           this.store.toggleOpen();
         },

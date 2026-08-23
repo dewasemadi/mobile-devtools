@@ -106,8 +106,14 @@ export const ThemePlayground: React.FC = () => {
     }
   };
 
+  const getFormattedIcon = (value: string): string => {
+    if (!value) return '';
+    if (value.startsWith('data:')) return 'data:image/png;base64,...';
+    return value;
+  };
+
   const getPlaintextConfig = () => {
-    const iconVal = icon ? (icon.startsWith('data:') ? 'data:image/png;base64,...' : icon) : '';
+    const iconVal = getFormattedIcon(icon);
 
     const props: string[] = [
       `  title="${title || 'DevTools'}"`,
@@ -117,10 +123,12 @@ export const ThemePlayground: React.FC = () => {
       `  defaultOpen={${defaultOpenConfig}}`,
       `  autoSnapBadge={${autoSnapBadge}}`,
       showBadge === false ? `  showBadge={false}` : null,
-      shakeToToggle ? `  shakeToToggle={true}` : null,
+      shakeToToggle
+        ? `  shakeToToggle={{ enabled: true, threshold: 12 }}`
+        : `  shakeToToggle={false}`,
       `  enabledTabs={[${enabledTabs.map((t) => `'${t}'`).join(', ')}]}`,
       `  theme={{\n    mode: '${mode}',\n    accentColor: '${accentColor || '#38bdf8'}',\n    backgroundColor: '${bgColor || '#0f172a'}',\n    cardBackgroundColor: '${cardBg || '#1e293b'}'\n  }}`,
-      `  interceptors={{\n    maxLogLimit: ${maxLogLimit},\n    maxNetworkLimit: 100,\n    enableConsoleInterceptor: true,\n    enableFetchInterceptor: true,\n    enableXhrInterceptor: true\n  }}`,
+      `  interceptors={{\n    maxLogLimit: ${maxLogLimit},\n    maxNetworkLimit: 100,\n    enableConsoleInterceptor: true,\n    enableFetchInterceptor: true,\n    enableXhrInterceptor: true,\n    enableWebSocketInterceptor: true,\n    enableSSEInterceptor: true\n  }}`,
       `  privacy={{\n    mask: ['authorization', 'cookie', 'password', 'token', 'secret', 'apikey']\n  }}`,
     ].filter(Boolean) as string[];
 
@@ -138,7 +146,7 @@ export const ThemePlayground: React.FC = () => {
   };
 
   const renderHighlightedConfig = () => {
-    const iconVal = icon ? (icon.startsWith('data:') ? 'data:image/png;base64,...' : icon) : '';
+    const iconVal = getFormattedIcon(icon);
 
     return (
       <code>
@@ -178,13 +186,15 @@ export const ThemePlayground: React.FC = () => {
             {'}'}
           </div>
         )}
-        {shakeToToggle && (
-          <div className="pl-4">
-            <span className="text-syntax-parameter">shakeToToggle</span>={'{'}
+        <div className="pl-4">
+          <span className="text-syntax-parameter">shakeToToggle</span>={'{'}
+          {shakeToToggle ? (
             <span className="text-syntax-keyword">true</span>
-            {'}'}
-          </div>
-        )}
+          ) : (
+            <span className="text-syntax-keyword">false</span>
+          )}
+          {'}'}
+        </div>
         <div className="pl-4">
           <span className="text-syntax-parameter">enabledTabs</span>={'{'}[
           {enabledTabs.map((t, idx) => (
@@ -239,6 +249,14 @@ export const ThemePlayground: React.FC = () => {
           </div>
           <div className="pl-6">
             <span className="text-syntax-parameter">enableXhrInterceptor</span>:{' '}
+            <span className="text-syntax-keyword">true</span>,
+          </div>
+          <div className="pl-6">
+            <span className="text-syntax-parameter">enableWebSocketInterceptor</span>:{' '}
+            <span className="text-syntax-keyword">true</span>,
+          </div>
+          <div className="pl-6">
+            <span className="text-syntax-parameter">enableSSEInterceptor</span>:{' '}
             <span className="text-syntax-keyword">true</span>
           </div>
           {'  '}

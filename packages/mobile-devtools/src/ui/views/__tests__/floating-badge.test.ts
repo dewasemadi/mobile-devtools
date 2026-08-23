@@ -13,7 +13,6 @@ if (typeof globalThis.PointerEvent === 'undefined') {
 }
 
 describe('FloatingBadgeView', () => {
-
   let store: DevToolsStore;
   let badgeView: FloatingBadgeView;
 
@@ -136,4 +135,3 @@ describe('FloatingBadgeView', () => {
     badgeView.destroy();
   });
 });
-
