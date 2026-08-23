@@ -204,7 +204,8 @@ export const ApiTable: React.FC = () => {
                 </span>
               </td>
               <td className="text-dev-text-main p-2.5 align-top leading-relaxed wrap-break-word sm:p-4">
-                Custom render callback function to craft inner floating badge DOM structure while retaining drag &amp; drop gesture handling.
+                Custom render callback function to craft inner floating badge DOM structure while
+                retaining drag &amp; drop gesture handling.
                 <div className="text-dev-text-bright mt-2 text-xs font-semibold">Example:</div>
                 <pre className="border-dev-border bg-dev-bg-300 text-dev-text-bright mt-1 rounded-md border p-2 font-mono text-[10px] break-all whitespace-pre-wrap sm:p-2.5 sm:text-[11px]">
                   {`renderBadge: (container, { unreadErrors }) => {
@@ -217,7 +218,7 @@ export const ApiTable: React.FC = () => {
             <tr className="hover:bg-dev-bg-300/40 transition-colors">
               <td className="p-2.5 align-top wrap-break-word sm:p-4">
                 <span className="border-dev-border bg-dev-bg-300 text-dev-text-bright inline-block max-w-full rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold break-all sm:px-2.5 sm:py-1 sm:text-xs">
-                  shakeToToggle
+                  showBadge
                 </span>
               </td>
               <td className="p-2.5 align-top wrap-break-word sm:p-4">
@@ -231,7 +232,61 @@ export const ApiTable: React.FC = () => {
                 </span>
               </td>
               <td className="text-dev-text-main p-2.5 align-top leading-relaxed wrap-break-word sm:p-4">
-                Enable physical device shake motion gesture sensor fusion to toggle DevTools drawer.
+                Show or hide the floating trigger badge button on screen. Set to{' '}
+                <code className="text-dev-text-bright">false</code> if triggering via custom UI.
+              </td>
+            </tr>
+
+            <tr className="hover:bg-dev-bg-300/40 transition-colors">
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-dev-text-bright inline-block max-w-full rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold break-all sm:px-2.5 sm:py-1 sm:text-xs">
+                  shakeToToggle
+                </span>
+              </td>
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-status-warn-text inline-block max-w-full rounded border px-1.5 py-0.5 font-mono text-[11px] break-all sm:px-2 sm:text-xs">
+                  boolean | ShakeToToggleConfig
+                </span>
+              </td>
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-status-success-border bg-status-success-bg text-status-success-text inline-block rounded border px-1.5 py-0.5 font-mono text-[11px] font-bold sm:px-2 sm:text-xs">
+                  true
+                </span>
+              </td>
+              <td className="text-dev-text-main p-2.5 align-top leading-relaxed wrap-break-word sm:p-4">
+                <div>
+                  Enable physical device shake motion gesture to toggle DevTools drawer. Pass
+                  boolean shorthand (
+                  <code className="text-dev-text-bright">shakeToToggle={'{true}'}</code>) or
+                  customize threshold:
+                </div>
+                <pre className="border-dev-border bg-dev-bg-300 text-dev-text-bright mt-2 rounded-md border p-2 font-mono text-[10px] break-all whitespace-pre-wrap sm:p-2.5 sm:text-[11px]">
+                  {`{
+  enabled?: boolean;   // default: true
+  threshold?: number;  // default: 12
+}`}
+                </pre>
+              </td>
+            </tr>
+
+            <tr className="hover:bg-dev-bg-300/40 transition-colors">
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-dev-text-bright inline-block max-w-full rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold break-all sm:px-2.5 sm:py-1 sm:text-xs">
+                  container
+                </span>
+              </td>
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-status-warn-text inline-block max-w-full rounded border px-1.5 py-0.5 font-mono text-[11px] break-all sm:px-2 sm:text-xs">
+                  HTMLElement | null
+                </span>
+              </td>
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-dev-text-muted inline-block rounded border px-1.5 py-0.5 font-mono text-[11px] sm:px-2 sm:text-xs">
+                  document.body
+                </span>
+              </td>
+              <td className="text-dev-text-main p-2.5 align-top leading-relaxed wrap-break-word sm:p-4">
+                Target DOM element into which the DevTools isolated Shadow DOM container is mounted.
               </td>
             </tr>
 
@@ -311,65 +366,6 @@ export const ApiTable: React.FC = () => {
             <tr className="hover:bg-dev-bg-300/40 transition-colors">
               <td className="p-2.5 align-top wrap-break-word sm:p-4">
                 <span className="border-dev-border bg-dev-bg-300 text-dev-text-bright inline-block max-w-full rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold break-all sm:px-2.5 sm:py-1 sm:text-xs">
-                  theme
-                </span>
-              </td>
-              <td className="p-2.5 align-top wrap-break-word sm:p-4">
-                <span className="border-dev-border bg-dev-bg-300 text-status-warn-text inline-block max-w-full rounded border px-1.5 py-0.5 font-mono text-[11px] break-all sm:px-2 sm:text-xs">
-                  DevToolsTheme
-                </span>
-              </td>
-              <td className="p-2.5 align-top wrap-break-word sm:p-4">
-                <span className="border-dev-border bg-dev-bg-300 text-dev-text-muted inline-block rounded border px-1.5 py-0.5 font-mono text-[11px] sm:px-2 sm:text-xs">
-                  {`{ mode: 'dark' }`}
-                </span>
-              </td>
-              <td className="text-dev-text-main p-2.5 align-top leading-relaxed wrap-break-word sm:p-4">
-                Theme configuration (
-                <code className="text-dev-text-bright">
-                  mode: &apos;dark&apos; | &apos;light&apos; | &apos;auto&apos;
-                </code>
-                ) and custom CSS variable overrides (
-                <code className="text-dev-text-bright">backgroundColor</code>,{' '}
-                <code className="text-dev-text-bright">accentColor</code>,{' '}
-                <code className="text-dev-text-bright">errorColor</code>).
-              </td>
-            </tr>
-
-            <tr className="hover:bg-dev-bg-300/40 transition-colors">
-              <td className="p-2.5 align-top wrap-break-word sm:p-4">
-                <span className="border-dev-border bg-dev-bg-300 text-dev-text-bright inline-block max-w-full rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold break-all sm:px-2.5 sm:py-1 sm:text-xs">
-                  interceptors
-                </span>
-              </td>
-              <td className="p-2.5 align-top wrap-break-word sm:p-4">
-                <span className="border-dev-border bg-dev-bg-300 text-status-warn-text inline-block max-w-full rounded border px-1.5 py-0.5 font-mono text-[11px] break-all sm:px-2 sm:text-xs">
-                  InterceptorConfig
-                </span>
-              </td>
-              <td className="p-2.5 align-top wrap-break-word sm:p-4">
-                <span className="border-dev-border bg-dev-bg-300 text-dev-text-muted inline-block rounded border px-1.5 py-0.5 font-mono text-[11px] sm:px-2 sm:text-xs">
-                  Object
-                </span>
-              </td>
-              <td className="text-dev-text-main p-2.5 align-top leading-relaxed wrap-break-word sm:p-4">
-                <div>Configure console log and network request interception:</div>
-                <pre className="border-dev-border bg-dev-bg-300 text-dev-text-bright mt-2 rounded-md border p-2 font-mono text-[10px] break-all whitespace-pre-wrap sm:p-2.5 sm:text-[11px]">
-                  {`{
-  maxLogLimit?: number;
-  maxNetworkLimit?: number;
-  ignoreNetworkUrls?: (string | RegExp)[];
-  enableConsoleInterceptor?: boolean;
-  enableFetchInterceptor?: boolean;
-  enableXhrInterceptor?: boolean;
-}`}
-                </pre>
-              </td>
-            </tr>
-
-            <tr className="hover:bg-dev-bg-300/40 transition-colors">
-              <td className="p-2.5 align-top wrap-break-word sm:p-4">
-                <span className="border-dev-border bg-dev-bg-300 text-dev-text-bright inline-block max-w-full rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold break-all sm:px-2.5 sm:py-1 sm:text-xs">
                   privacy
                 </span>
               </td>
@@ -395,6 +391,78 @@ export const ApiTable: React.FC = () => {
                 <pre className="border-dev-border bg-dev-bg-300 text-dev-text-bright mt-2 rounded-md border p-2 font-mono text-[10px] break-all whitespace-pre-wrap sm:p-2.5 sm:text-[11px]">
                   {`{
   mask?: string[];
+}`}
+                </pre>
+              </td>
+            </tr>
+
+            <tr className="hover:bg-dev-bg-300/40 transition-colors">
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-dev-text-bright inline-block max-w-full rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold break-all sm:px-2.5 sm:py-1 sm:text-xs">
+                  theme
+                </span>
+              </td>
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-status-warn-text inline-block max-w-full rounded border px-1.5 py-0.5 font-mono text-[11px] break-all sm:px-2 sm:text-xs">
+                  DevToolsTheme
+                </span>
+              </td>
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-dev-text-muted inline-block rounded border px-1.5 py-0.5 font-mono text-[11px] sm:px-2 sm:text-xs">
+                  {`{ mode: 'dark' }`}
+                </span>
+              </td>
+              <td className="text-dev-text-main p-2.5 align-top leading-relaxed wrap-break-word sm:p-4">
+                <div>
+                  Customize theme mode and complete UI color tokens or typography overrides:
+                </div>
+                <pre className="border-dev-border bg-dev-bg-300 text-dev-text-bright mt-2 rounded-md border p-2 font-mono text-[10px] break-all whitespace-pre-wrap sm:p-2.5 sm:text-[11px]">
+                  {`{
+  mode?: 'dark' | 'light' | 'auto';
+  backgroundColor?: string;
+  cardBackgroundColor?: string;
+  cardBorderColor?: string;
+  borderColor?: string;
+  textColor?: string;
+  textMutedColor?: string;
+  accentColor?: string;
+  errorColor?: string;
+  warningColor?: string;
+  successColor?: string;
+  fontFamily?: string;
+}`}
+                </pre>
+              </td>
+            </tr>
+
+            <tr className="hover:bg-dev-bg-300/40 transition-colors">
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-dev-text-bright inline-block max-w-full rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold break-all sm:px-2.5 sm:py-1 sm:text-xs">
+                  interceptors
+                </span>
+              </td>
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-status-warn-text inline-block max-w-full rounded border px-1.5 py-0.5 font-mono text-[11px] break-all sm:px-2 sm:text-xs">
+                  InterceptorConfig
+                </span>
+              </td>
+              <td className="p-2.5 align-top wrap-break-word sm:p-4">
+                <span className="border-dev-border bg-dev-bg-300 text-dev-text-muted inline-block rounded border px-1.5 py-0.5 font-mono text-[11px] sm:px-2 sm:text-xs">
+                  Object
+                </span>
+              </td>
+              <td className="text-dev-text-main p-2.5 align-top leading-relaxed wrap-break-word sm:p-4">
+                <div>Configure console log, network request, WebSocket, and SSE interception:</div>
+                <pre className="border-dev-border bg-dev-bg-300 text-dev-text-bright mt-2 rounded-md border p-2 font-mono text-[10px] break-all whitespace-pre-wrap sm:p-2.5 sm:text-[11px]">
+                  {`{
+  maxLogLimit?: number;
+  maxNetworkLimit?: number;
+  ignoreNetworkUrls?: (string | RegExp)[];
+  enableConsoleInterceptor?: boolean;
+  enableFetchInterceptor?: boolean;
+  enableXhrInterceptor?: boolean;
+  enableWebSocketInterceptor?: boolean;
+  enableSSEInterceptor?: boolean;
 }`}
                 </pre>
               </td>

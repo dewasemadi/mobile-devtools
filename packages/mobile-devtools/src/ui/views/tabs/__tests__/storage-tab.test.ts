@@ -86,7 +86,9 @@ describe('StorageTabView', () => {
     // Toggle panel on
     addBtn.click();
 
-    const inputs = Array.from(el.querySelectorAll('input.devtools-search-input')) as HTMLInputElement[];
+    const inputs = Array.from(
+      el.querySelectorAll('input.devtools-search-input')
+    ) as HTMLInputElement[];
     const keyInput = inputs.find((i) => i.placeholder === 'Key...');
     const valInput = inputs.find((i) => i.placeholder === 'Value...');
     const saveBtn = el.querySelector('button[title="Save"]') as HTMLButtonElement;
@@ -119,7 +121,10 @@ describe('StorageTabView', () => {
     editInput.value = 'edited_val';
     editInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
 
-    expect(localStorage.getItem('app_token') === 'edited_val' || localStorage.getItem('user_theme') === 'edited_val').toBe(true);
+    expect(
+      localStorage.getItem('app_token') === 'edited_val' ||
+        localStorage.getItem('user_theme') === 'edited_val'
+    ).toBe(true);
 
     // Test Escape cancels without saving and stops propagation
     const newRows = Array.from(el.querySelectorAll('tbody tr'));
@@ -129,7 +134,11 @@ describe('StorageTabView', () => {
 
     const escapeInput = el.querySelector('tbody input') as HTMLInputElement;
     escapeInput.value = 'should_not_be_saved';
-    const escEvent = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    const escEvent = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    });
     const stopSpy = vi.spyOn(escEvent, 'stopPropagation');
     escapeInput.dispatchEvent(escEvent);
 
@@ -202,4 +211,3 @@ describe('StorageTabView', () => {
     expect(text).toContain('No IndexedDB databases found');
   });
 });
-

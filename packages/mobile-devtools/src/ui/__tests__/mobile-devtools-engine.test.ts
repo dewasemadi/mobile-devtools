@@ -28,7 +28,9 @@ describe('MobileDevToolsEngine Styles Injection', () => {
     expect(styleTags).toBeDefined();
     expect(styleTags!.length).toBeGreaterThanOrEqual(2);
 
-    const injectedCss = Array.from(styleTags!).map((s) => s.textContent).join('\n');
+    const injectedCss = Array.from(styleTags!)
+      .map((s) => s.textContent)
+      .join('\n');
     expect(injectedCss).toContain('.devtools-badge { border-radius: 8px !important; }');
   });
 
@@ -51,10 +53,9 @@ describe('MobileDevToolsEngine Styles Injection', () => {
     expect(res1.container).toBe(res2.container);
   });
 
-  it('should update config dynamically and initialize shake detector when shakeToToggle: true', () => {
+  it('should update config dynamically and initialize shake detector when shakeToToggle object or boolean is passed', () => {
     engine = new MobileDevToolsEngine({
-      shakeToToggle: true,
-      shakeThreshold: 15,
+      shakeToToggle: { enabled: true, threshold: 15 },
       interceptors: {
         enableConsoleInterceptor: true,
         enableFetchInterceptor: true,
@@ -71,5 +72,14 @@ describe('MobileDevToolsEngine Styles Injection', () => {
 
     engine.destroy();
   });
-});
 
+  it('should support boolean shorthand shakeToToggle: false or shakeToToggle: true', () => {
+    engine = new MobileDevToolsEngine({
+      shakeToToggle: false,
+    });
+
+    const { container } = engine.mount();
+    expect(container).toBeDefined();
+    engine.destroy();
+  });
+});

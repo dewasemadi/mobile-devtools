@@ -45,7 +45,9 @@ describe('NetworkTabView', () => {
 
   it('should filter requests by method (WS) and search value', () => {
     const el = tabView.render();
-    const selects = Array.from(el.querySelectorAll('select.devtools-select')) as HTMLSelectElement[];
+    const selects = Array.from(
+      el.querySelectorAll('select.devtools-select')
+    ) as HTMLSelectElement[];
     const methodSelect = selects[0];
 
     expect(methodSelect).toBeDefined();
@@ -67,7 +69,9 @@ describe('NetworkTabView', () => {
   it('should clear network requests list when clear button is clicked', () => {
     const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
     const el = tabView.render();
-    const clearBtn = el.querySelector('button[title="Clear Network Requests"]') as HTMLButtonElement;
+    const clearBtn = el.querySelector(
+      'button[title="Clear Network Requests"]'
+    ) as HTMLButtonElement;
     expect(clearBtn).not.toBeNull();
 
     clearBtn.click();
@@ -103,14 +107,17 @@ describe('NetworkTabView', () => {
     expect(el.textContent).not.toContain('Headers');
   });
 
-
   it('should support Copy cURL and Copy Response in detail view', async () => {
     const el = tabView.render();
     const requestRow = el.querySelector('.devtools-network-row') as HTMLElement;
     requestRow.click();
 
-    const copyCurlBtn = Array.from(el.querySelectorAll('button')).find((b) => b.textContent === 'cURL') as HTMLButtonElement;
-    const copySummaryBtn = Array.from(el.querySelectorAll('button')).find((b) => b.textContent === 'Summary') as HTMLButtonElement;
+    const copyCurlBtn = Array.from(el.querySelectorAll('button')).find(
+      (b) => b.textContent === 'cURL'
+    ) as HTMLButtonElement;
+    const copySummaryBtn = Array.from(el.querySelectorAll('button')).find(
+      (b) => b.textContent === 'Summary'
+    ) as HTMLButtonElement;
 
     expect(copyCurlBtn).toBeDefined();
     expect(copySummaryBtn).toBeDefined();
@@ -125,5 +132,3 @@ describe('NetworkTabView', () => {
     expect(el.textContent).toContain('Frames (1)');
   });
 });
-
-

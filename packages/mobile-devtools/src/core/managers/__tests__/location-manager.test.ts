@@ -75,4 +75,3 @@ describe('LocationManager', () => {
     globalThis.URLSearchParams = origURLSearchParams;
   });
 });
-

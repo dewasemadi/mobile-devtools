@@ -23,7 +23,9 @@ describe('SystemTabView', () => {
 
   it('should handle copy URL and copy system info buttons', async () => {
     const el = tabView.render();
-    const copyBtns = Array.from(el.querySelectorAll('button[title*="Copy"]')) as HTMLButtonElement[];
+    const copyBtns = Array.from(
+      el.querySelectorAll('button[title*="Copy"]')
+    ) as HTMLButtonElement[];
 
     expect(copyBtns.length).toBeGreaterThanOrEqual(2);
 
@@ -44,4 +46,3 @@ describe('SystemTabView', () => {
     (performance as any).memory = originalMemory;
   });
 });
-

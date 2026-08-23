@@ -13,7 +13,6 @@ if (typeof globalThis.PointerEvent === 'undefined') {
 }
 
 describe('DrawerView', () => {
-
   let store: DevToolsStore;
   let drawerView: DrawerView;
 
@@ -66,7 +65,9 @@ describe('DrawerView', () => {
   it('should trigger bug report export on share button click', async () => {
     const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
     const { drawer } = drawerView.render();
-    const shareBtn = drawer.querySelector('button[title*="Export Bug Report"]') as HTMLButtonElement;
+    const shareBtn = drawer.querySelector(
+      'button[title*="Export Bug Report"]'
+    ) as HTMLButtonElement;
 
     expect(shareBtn).not.toBeNull();
     shareBtn.click();
@@ -139,4 +140,3 @@ describe('DrawerView', () => {
     drawerView.destroy();
   });
 });
-

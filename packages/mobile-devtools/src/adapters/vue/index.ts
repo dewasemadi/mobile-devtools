@@ -33,6 +33,10 @@ export const MobileDevTools = defineComponent({
     enabled: { type: Boolean as PropType<boolean>, default: undefined },
     forceEnable: { type: Boolean as PropType<boolean>, default: undefined },
     title: { type: String as PropType<string>, default: undefined },
+    icon: {
+      type: [String, Object, Function] as PropType<DevToolsConfig['icon']>,
+      default: undefined,
+    },
     position: {
       type: [String, Object] as PropType<DevToolsConfig['position']>,
       default: undefined,
@@ -40,9 +44,19 @@ export const MobileDevTools = defineComponent({
     theme: { type: Object as PropType<DevToolsConfig['theme']>, default: undefined },
     initialTab: { type: String as PropType<DevToolsConfig['initialTab']>, default: undefined },
     enabledTabs: { type: Array as PropType<DevToolsConfig['enabledTabs']>, default: undefined },
+    customTabs: { type: Array as PropType<DevToolsConfig['customTabs']>, default: undefined },
     autoSnapBadge: { type: Boolean as PropType<boolean>, default: undefined },
-    styles: { type: Object as PropType<DevToolsConfig['styles']>, default: undefined },
+    showBadge: { type: Boolean as PropType<boolean>, default: undefined },
+    renderBadge: { type: Function as PropType<DevToolsConfig['renderBadge']>, default: undefined },
+    defaultOpen: { type: Boolean as PropType<boolean>, default: undefined },
+    shakeToToggle: {
+      type: [Boolean, Object] as PropType<DevToolsConfig['shakeToToggle']>,
+      default: undefined,
+    },
+    styles: { type: String as PropType<DevToolsConfig['styles']>, default: undefined },
     interceptors: { type: Object as PropType<DevToolsConfig['interceptors']>, default: undefined },
+    privacy: { type: Object as PropType<DevToolsConfig['privacy']>, default: undefined },
+    container: { type: Object as PropType<DevToolsConfig['container']>, default: undefined },
   },
   setup(props) {
     let engine: MobileDevToolsEngine | null = null;

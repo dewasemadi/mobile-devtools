@@ -79,7 +79,6 @@ describe('NetworkInterceptor Deep Branch Tests', () => {
     expect(requests[0].requestHeaders?.['X-Array-Header']).toBe('val2');
   });
 
-
   it('should handle fetch failure / error status and response body clone error', async () => {
     window.fetch = vi.fn().mockRejectedValue(new Error('Failed to fetch'));
 
@@ -192,7 +191,4 @@ describe('NetworkInterceptor Deep Branch Tests', () => {
     expect(requests.length).toBe(1);
     expect(requests[0].errorState).toBe('error');
   });
-
-
 });
-

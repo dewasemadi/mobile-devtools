@@ -113,6 +113,24 @@ export interface CustomTabDefinition {
 }
 
 /**
+ * Physical device shake motion gesture configuration.
+ */
+export interface ShakeToToggleConfig {
+  /**
+   * Enable or disable physical device shake motion gesture to toggle DevTools drawer.
+   * @default true
+   */
+  enabled?: boolean;
+  /**
+   * Acceleration threshold required to trigger device shake toggle.
+   * @default 12
+   */
+  threshold?: number;
+}
+
+export type ShakeConfig = ShakeToToggleConfig;
+
+/**
  * Privacy and sensitive data masking configuration.
  */
 export interface PrivacyConfig {
@@ -168,15 +186,12 @@ export interface DevToolsConfig {
    */
   defaultOpen?: boolean;
   /**
-   * Allow physical device shake motion gesture to toggle DevTools drawer.
+   * Allow physical device shake motion gesture to toggle DevTools drawer (`boolean`)
+   * or detailed configuration options (`ShakeToToggleConfig`).
    * @default true
+   * @example shakeToToggle={true} or shakeToToggle={{ enabled: true, threshold: 15 }}
    */
-  shakeToToggle?: boolean;
-  /**
-   * Acceleration threshold required to trigger device shake toggle.
-   * @default 12
-   */
-  shakeThreshold?: number;
+  shakeToToggle?: boolean | ShakeToToggleConfig;
   /**
    * Show or hide the floating badge trigger on screen.
    * @default true

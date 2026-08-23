@@ -83,7 +83,7 @@ describe('ShakeDetector', () => {
   it('should handle start and stop lifecycle and gesture permission binding', async () => {
     const onShake = vi.fn();
     const requestPermission = vi.fn().mockResolvedValue('granted');
-    
+
     // Mock iOS DeviceMotionEvent
     const MockDeviceMotionEventClass = function () {};
     MockDeviceMotionEventClass.requestPermission = requestPermission;
@@ -99,7 +99,10 @@ describe('ShakeDetector', () => {
     detector.start();
 
     expect(addEventListenerSpy).toHaveBeenCalledWith('devicemotion', expect.any(Function), false);
-    expect(addEventListenerSpy).toHaveBeenCalledWith('click', expect.any(Function), { once: true, capture: true });
+    expect(addEventListenerSpy).toHaveBeenCalledWith('click', expect.any(Function), {
+      once: true,
+      capture: true,
+    });
 
     // Trigger gesture event
     const clickEvent = new Event('click');
@@ -110,7 +113,11 @@ describe('ShakeDetector', () => {
     expect(requestPermission).toHaveBeenCalled();
 
     detector.stop();
-    expect(removeEventListenerSpy).toHaveBeenCalledWith('devicemotion', expect.any(Function), false);
+    expect(removeEventListenerSpy).toHaveBeenCalledWith(
+      'devicemotion',
+      expect.any(Function),
+      false
+    );
 
     addEventListenerSpy.mockRestore();
     removeEventListenerSpy.mockRestore();
@@ -138,4 +145,3 @@ describe('ShakeDetector', () => {
     warnSpy.mockRestore();
   });
 });
-
